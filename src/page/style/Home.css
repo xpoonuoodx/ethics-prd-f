@@ -914,12 +914,13 @@
   overflow: hidden;
 }
 
-/* กรอบรูปโปสเตอร์: ล็อกอัตราส่วนเท่ารูป (2732x1536) เพื่อให้ปุ่มที่วางทับด้วย % ตรงกับรูปเสมอ
+/* กรอบรูปโปสเตอร์: ล็อกอัตราส่วนเท่ารูป (ค่าเริ่มต้น 2732x1536 หรือ --poster-ratio ของสไลด์นั้น) เพื่อให้ปุ่มที่วางทับด้วย % ตรงกับรูปเสมอ
    ขนาดจำกัดทั้งความกว้าง (100%) และความสูง (85vh) เหมือน max-width/max-height เดิมของรูป */
 .hm-poster-frame {
+  --poster-max-h: 85vh;
   position: relative;
-  width: min(100%, calc(85vh * 2732 / 1536));
-  aspect-ratio: 2732 / 1536;
+  width: min(100%, calc(var(--poster-max-h) * var(--poster-ratio, 2732 / 1536)));
+  aspect-ratio: var(--poster-ratio, 2732 / 1536);
   transition: transform 0.3s ease;
 }
 
@@ -954,6 +955,6 @@
     padding-top: 3.5rem;
   }
   .hm-poster-frame {
-    width: min(100%, calc(70vh * 2732 / 1536));
+    --poster-max-h: 70vh;
   }
 }

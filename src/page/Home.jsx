@@ -49,7 +49,8 @@ import pdf6 from "../assets/pdf/Agentic AI สำหรับระบบแจ�
 import pdf7 from "../assets/pdf/การออกแบบโครงสร้างองค์กร ที่ใช้ AI Agent  copy 7.pdf";
 // นำเข้ารูปภาพแบนเนอร์ (ตรวจสอบ path โฟลเดอร์ของคุณให้ถูกต้อง)
 import banner1 from "../assets/Banner.png";
-import bannerV2 from "../assets/bannerv2.jpg"; // แบนเนอร์สไลด์ที่ 2 (เปิดรับสมัคร Workshop)
+import bannerOnsiteOpen from "../assets/banner-onsite2-open.jpg"; // แบนเนอร์สไลด์ที่ 1 (เปิดรับสมัคร Workshop On-site)
+import bannerOnsiteSchedule from "../assets/banner-onsite2-schedule.jpg"; // แบนเนอร์สไลด์ที่ 2 (กำหนดการอบรม 18 จังหวัด)
 import bannerV3 from "../assets/bannerv3.jpg"; // แบนเนอร์สไลด์ที่ 3 (ระบบอบรมภาคทฤษฎีด้วยตนเอง)
 
 
@@ -57,7 +58,9 @@ import bannerV3 from "../assets/bannerv3.jpg"; // แบนเนอร์สไ
 export const slideData = [
   // (ปิดแบนเนอร์เดิมอันแรก - ลงทะเบียนอบรมออนไลน์/Zoom - ไว้ ดูโค้ดเดิมได้ใน git history)
   // แบนเนอร์โปสเตอร์ล้วน (title ว่าง = โหมดโปสเตอร์ แสดงเฉพาะรูป)
-  { id: 2, image: bannerV2, title: "", subtitle: "", buttons: [] },
+  { id: 2, image: bannerOnsiteOpen, title: "", subtitle: "", buttons: [] },
+  // รูปแนวตั้ง: ต้องระบุ ratio ให้กรอบโปสเตอร์ตรงกับรูป (ไม่ระบุ = แนวนอน 2732x1536)
+  { id: 7, image: bannerOnsiteSchedule, ratio: 1536 / 2048, title: "", subtitle: "", buttons: [] },
   { id: 3, image: bannerV3, title: "", subtitle: "", buttons: [] },
   {
     id: 4,
@@ -330,7 +333,10 @@ const Home = () => {
                   }}
                   style={{ cursor: slide.link ? "pointer" : "default" }}
                 >
-                  <div className="hm-poster-frame">
+                  <div
+                    className="hm-poster-frame"
+                    style={slide.ratio ? { "--poster-ratio": slide.ratio } : undefined}
+                  >
                     <img src={slide.image} alt="Banner" className="hm-poster-img" />
                     {slide.posterButtons?.map((btn) => (
                       <a
