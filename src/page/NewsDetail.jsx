@@ -6,6 +6,18 @@ import { Calendar, ArrowLeft } from "lucide-react";
 import { newsData } from "./Home"; // นำเข้า Mock Data จากไฟล์ Home
 import "./style/NewsDetail.css";
 
+// แปลง URL ในเนื้อหาข่าวให้กดได้ (ส่วนข้อความอื่นแสดงตามเดิม)
+const withLinks = (text) =>
+  text.split(/(https?:\/\/\S+)/g).map((part, i) =>
+    /^https?:\/\//.test(part) ? (
+      <a key={i} href={part} target="_blank" rel="noopener noreferrer">
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  );
+
 const NewsDetail = () => {
   const { id } = useParams(); // รับค่า ID จาก URL
   const navigate = useNavigate();
@@ -51,7 +63,7 @@ const NewsDetail = () => {
             </div>
           </div>
 
-          <div className="nd-image-wrapper">
+          <div className={`nd-image-wrapper ${newsItem.isPoster ? "poster" : ""}`}>
             <img
               src={newsItem.image}
               alt={newsItem.title}
@@ -60,29 +72,37 @@ const NewsDetail = () => {
           </div>
 
           <div className="nd-article-body">
-            <p className="nd-lead-text">{newsItem.desc}</p>
+            {newsItem.isFullContent ? (
+              <div className="nd-article-content nd-full-content">
+                {withLinks(newsItem.content)}
+              </div>
+            ) : (
+              <>
+                <p className="nd-lead-text">{newsItem.desc}</p>
 
-            {/* เนื้อหาข่าวจำลอง */}
-            <div className="nd-article-content">
-              <p>{newsItem.content}</p>
-              <p>
-                คณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ
-                เล็งเห็นถึงความสำคัญของการนำเทคโนโลยีปัญญาประดิษฐ์ (AI)
-                มาประยุกต์ใช้งานในภาคส่วนต่างๆ ทั้งภาครัฐและเอกชน
-                โดยมุ่งเน้นการสร้างความสมดุลระหว่างนวัตกรรมและจริยธรรม
-                เพื่อให้เกิดประโยชน์สูงสุดแก่ประเทศชาติและประชาชน
-              </p>
-              <h3>เป้าหมายของโครงการ</h3>
-              <ul>
-                <li>สร้างความตระหนักรู้ด้านจริยธรรม AI</li>
-                <li>ส่งเสริมการพัฒนาระบบ AI ที่โปร่งใสและตรวจสอบได้</li>
-                <li>คุ้มครองข้อมูลส่วนบุคคลและสิทธิของประชาชน</li>
-              </ul>
-              <p>
-                ทั้งนี้ ทางสำนักงานฯ
-                จะมีการจัดกิจกรรมและเวิร์กชอปเพื่อให้ความรู้และสร้างเครือข่ายความร่วมมือต่อไป...
-              </p>
-            </div>
+                {/* เนื้อหาข่าวจำลอง */}
+                <div className="nd-article-content">
+                  <p>{newsItem.content}</p>
+                  <p>
+                    คณะกรรมการดิจิทัลเพื่อเศรษฐกิจและสังคมแห่งชาติ
+                    เล็งเห็นถึงความสำคัญของการนำเทคโนโลยีปัญญาประดิษฐ์ (AI)
+                    มาประยุกต์ใช้งานในภาคส่วนต่างๆ ทั้งภาครัฐและเอกชน
+                    โดยมุ่งเน้นการสร้างความสมดุลระหว่างนวัตกรรมและจริยธรรม
+                    เพื่อให้เกิดประโยชน์สูงสุดแก่ประเทศชาติและประชาชน
+                  </p>
+                  <h3>เป้าหมายของโครงการ</h3>
+                  <ul>
+                    <li>สร้างความตระหนักรู้ด้านจริยธรรม AI</li>
+                    <li>ส่งเสริมการพัฒนาระบบ AI ที่โปร่งใสและตรวจสอบได้</li>
+                    <li>คุ้มครองข้อมูลส่วนบุคคลและสิทธิของประชาชน</li>
+                  </ul>
+                  <p>
+                    ทั้งนี้ ทางสำนักงานฯ
+                    จะมีการจัดกิจกรรมและเวิร์กชอปเพื่อให้ความรู้และสร้างเครือข่ายความร่วมมือต่อไป...
+                  </p>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </main>

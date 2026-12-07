@@ -93,6 +93,30 @@
   object-fit: cover;
 }
 
+/* ข่าวที่ใช้โปสเตอร์แนวตั้ง - แสดงเต็มรูป ไม่ครอป */
+.nd-image-wrapper.poster {
+  height: auto;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.nd-image-wrapper.poster .nd-featured-image {
+  display: block;
+  height: auto;
+}
+
+/* ข่าวที่แสดงข้อความเต็มตามต้นฉบับ (คงการขึ้นบรรทัด และตัด URL ยาวไม่ให้ล้นจอ) */
+.nd-full-content {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.nd-full-content a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
 /* เนื้อหาข่าว */
 .nd-lead-text {
   font-size: 18px;

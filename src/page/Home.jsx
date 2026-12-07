@@ -50,8 +50,8 @@ import pdf7 from "../assets/pdf/การออกแบบโครงสร้
 // นำเข้ารูปภาพแบนเนอร์ (ตรวจสอบ path โฟลเดอร์ของคุณให้ถูกต้อง)
 import banner1 from "../assets/Banner.png";
 import bannerOnsiteOpen from "../assets/banner-onsite2-open.jpg"; // แบนเนอร์สไลด์ที่ 1 (เปิดรับสมัคร Workshop On-site)
-import bannerOnsiteSchedule from "../assets/banner-onsite2-schedule.jpg"; // แบนเนอร์สไลด์ที่ 2 (กำหนดการอบรม 18 จังหวัด)
-import bannerV3 from "../assets/bannerv3.jpg"; // แบนเนอร์สไลด์ที่ 3 (ระบบอบรมภาคทฤษฎีด้วยตนเอง)
+import posterOnsiteSchedule from "../assets/banner-onsite2-schedule.jpg"; // โปสเตอร์ข่าว: กำหนดการอบรม 18 จังหวัด (แนวตั้ง)
+import bannerV3 from "../assets/bannerv3.jpg"; // แบนเนอร์สไลด์ที่ 2 (ระบบอบรมภาคทฤษฎีด้วยตนเอง)
 
 
 
@@ -59,8 +59,6 @@ export const slideData = [
   // (ปิดแบนเนอร์เดิมอันแรก - ลงทะเบียนอบรมออนไลน์/Zoom - ไว้ ดูโค้ดเดิมได้ใน git history)
   // แบนเนอร์โปสเตอร์ล้วน (title ว่าง = โหมดโปสเตอร์ แสดงเฉพาะรูป)
   { id: 2, image: bannerOnsiteOpen, title: "", subtitle: "", buttons: [] },
-  // รูปแนวตั้ง: ต้องระบุ ratio ให้กรอบโปสเตอร์ตรงกับรูป (ไม่ระบุ = แนวนอน 2732x1536)
-  { id: 7, image: bannerOnsiteSchedule, ratio: 1536 / 2048, title: "", subtitle: "", buttons: [] },
   { id: 3, image: bannerV3, title: "", subtitle: "", buttons: [] },
   {
     id: 4,
@@ -98,6 +96,25 @@ export const slideData = [
 ];
 
 export const newsData = [
+  {
+    id: 7,
+    image: posterOnsiteSchedule,
+    isPoster: true, // รูปแนวตั้ง: การ์ดโชว์ส่วนบน หน้ารายละเอียดโชว์เต็มรูป
+    title: "ขอเชิญลงทะเบียนอบรม Workshop จริยธรรมปัญญาประดิษฐ์ในภาคปฏิบัติ",
+    desc: "อบรม 2 วัน สำหรับรอบภูมิภาค ฟรี ไม่เสียค่าใช้จ่าย ระหว่างวันที่ 8 - 25 ธันวาคม 2569",
+    date: "08 ธ.ค. 2569",
+    category: "อบรมสัมมนา",
+    isFullContent: true, // หน้ารายละเอียดแสดงเฉพาะ content (ไม่ต่อท้ายด้วยเนื้อหาจำลอง)
+    content: `📣 ขอเชิญลงทะเบียนอบรม “กิจกรรมฝึกอบรมหลักสูตรจริยธรรมปัญญาประดิษฐ์ในภาคปฏิบัติ (workshop)“ อบรม 2 วัน สำหรับรอบภูมิภาค ฟรี!!! ไม่เสียค่าใช้จ่าย
+โดยกิจกรรมจัดขึ้น ระหว่างวันที่ 8 - 25 ธันวาคม 2569
+
+รีบสมัครลงทะเบียนการอบรมได้ที่ลิ้งก์👇🏻
+
+https://docs.google.com/forms/d/e/1FAIpQLSeiENz35dfBhd3HTs3g8XBDP0LkOoaShwIQ27O0TR0JV6y93g/viewform?usp=send_form
+
+‼️รีบด่วน รับจำนวนจำกัด
+☎️ ติดต่อสอบถามเพิ่มเติมได้ที่เพจเฟสบุค Thailand AI Ethics จริยธรรมปัญญาประดิษฐ์`,
+  },
   {
     id: 1,
     image:
@@ -333,10 +350,7 @@ const Home = () => {
                   }}
                   style={{ cursor: slide.link ? "pointer" : "default" }}
                 >
-                  <div
-                    className="hm-poster-frame"
-                    style={slide.ratio ? { "--poster-ratio": slide.ratio } : undefined}
-                  >
+                  <div className="hm-poster-frame">
                     <img src={slide.image} alt="Banner" className="hm-poster-img" />
                     {slide.posterButtons?.map((btn) => (
                       <a
@@ -625,6 +639,7 @@ const Home = () => {
                         src={news.image}
                         alt={news.title}
                         className="hm-news-img"
+                        style={news.isPoster ? { objectPosition: "top" } : undefined}
                       />
                       <span
                         className={`hm-news-category ${
