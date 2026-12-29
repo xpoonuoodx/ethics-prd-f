@@ -18,6 +18,12 @@ const withLinks = (text) =>
     ),
   );
 
+// บรรทัดที่ขึ้นต้นด้วย "## " ในเนื้อหาข่าวจะแสดงเป็นหัวข้อตัวหนา
+const renderContent = (text) =>
+  text.split(/^## (.*)\n?/m).map((part, i) =>
+    i % 2 ? <h3 key={i}>{part}</h3> : <span key={i}>{withLinks(part)}</span>,
+  );
+
 const NewsDetail = () => {
   const { id } = useParams(); // รับค่า ID จาก URL
   const navigate = useNavigate();
@@ -74,7 +80,7 @@ const NewsDetail = () => {
           <div className="nd-article-body">
             {newsItem.isFullContent ? (
               <div className="nd-article-content nd-full-content">
-                {withLinks(newsItem.content)}
+                {renderContent(newsItem.content)}
               </div>
             ) : (
               <>

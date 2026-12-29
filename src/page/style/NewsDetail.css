@@ -112,6 +112,13 @@
   overflow-wrap: anywhere;
 }
 
+.nd-article-content.nd-full-content h3 {
+  margin: 0;
+  color: #111827;
+  font-size: 18px;
+  font-weight: 700;
+}
+
 .nd-full-content a {
   color: #2563eb;
   text-decoration: underline;
